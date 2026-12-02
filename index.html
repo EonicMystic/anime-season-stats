@@ -260,9 +260,9 @@ const orderOf = k => { const [y, s] = k.split("-"); return Number(y) * 4 + SEASO
 const keyOf = o => `${Math.floor(o / 4)}-${SEASON_NAMES[o % 4]}`;
 
 /* ---------- data ----------
- * data/stats/index.json: a summary per season. data/stats/<key>.json: that season's shows, most popular first, as
+ * data/stats/index.json (in this repo, rebuilt daily by .github/workflows/stats.yml): a summary per season. data/stats/<key>.json: that season's shows, most popular first, as
  * [AniList id, MAL id, title, "T"/"O", sequel, MAL score, AniList score, studio, source, episodes, minutes, dub, genres, popularity]. */
-const BASE = "/anime-schedule/data/stats/";
+const BASE = "/anime-season-stats/data/stats/";
 const R = { id: 0, mal: 1, title: 2, fmt: 3, seq: 4, score: 5, al: 6, studio: 7, src: 8, eps: 9, len: 10, dub: 11, genres: 12, pop: 13 };
 let INDEX = null, KEYS = [], CURRENT = null, SCHED_INDEX = null;
 const ROWS = {};
