@@ -1,6 +1,6 @@
 name: Update season stats
 
-# Saves numbers for every anime season since 1963 to data/stats/, for the Season Stats site
+# Saves numbers for every anime season since 1963 to data/stats/ in this repo, for the Season Stats site
 # (AniList for shows, studios, genres and sources; MyAnimeList for scores; MAL-Dubs for English dubs).
 # - Daily (about 8:07 AM CST): the last two years of seasons, plus 15 minutes of anything not built yet.
 # - By hand from the Actions tab: run with more minutes to build everything at once (the first full run takes
@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-schedule
+  group: season-stats
   cancel-in-progress: false
 
 jobs:
