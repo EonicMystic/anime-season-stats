@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Season Stats</title>
+<meta name="description" content="Every anime season since 1963 in numbers: shows, sequels, dubs, scores, studios and genres, plus how much of each season you have seen.">
+<meta property="og:title" content="Anime Season Stats">
+<meta property="og:description" content="Every anime season since 1963 in numbers, and how much of each one you have seen.">
+<meta property="og:url" content="https://eonicmystic.github.io/anime-season-stats/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Blake's Sites">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e121c" media="(prefers-color-scheme: dark)">
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));</script>
+<script src="/app-update.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#141a2b; --muted:#5b6478; --line:#dde2ec;
+  --accent:#2f5bea; --accent-soft:#e6ecfd; --snow:#eaf0fb; --good:#1f8a4c; --good-soft:#e3f4ea; --warn:#b4560f; --warn-soft:#fbeee2; --tba:#8a93a6; --pink:#b8407f; --teal:#0f8a8a;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e121c; --surface:#161c2a; --ink:#e8ecf5; --muted:#99a2b8; --line:#273047;
+  --accent:#7d9bff; --accent-soft:#1f2a4a; --snow:#141b2c; --good:#5fd08f; --good-soft:#163323; --warn:#f0a35e; --warn-soft:#3a2614; --tba:#7f88a0; --pink:#e58fc3; --teal:#4fd1c5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e121c; --surface:#161c2a; --ink:#e8ecf5; --muted:#99a2b8; --line:#273047;
+  --accent:#7d9bff; --accent-soft:#1f2a4a; --snow:#141b2c; --good:#5fd08f; --good-soft:#163323; --warn:#f0a35e; --warn-soft:#3a2614; --tba:#7f88a0; --pink:#e58fc3; --teal:#4fd1c5; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.appnav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;font-weight:600}
+.appnav a{color:var(--muted);text-decoration:none}
+.appnav a:hover{color:var(--accent)}
+.appnav a[aria-current]{color:var(--accent)}
+.appnav .home{color:var(--ink);margin-right:auto}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:600;font-size:19px;margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.sub{margin:8px 0 0;color:var(--muted);max-width:62ch}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:13.5px;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{font-size:12.5px;padding:4px 10px}
+:root[data-theme="dark"] .btn.primary{color:#0e121c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#0e121c}}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.search input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;font-size:16px}
+.results{display:grid;gap:6px;margin-top:8px}
+.res{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;width:100%}
+.res:hover{border-color:var(--accent)}
+.res img,.res .ph{width:36px;height:51px;border-radius:4px;object-fit:cover;background:var(--snow)}
+.res b{display:block;font-weight:600}
+.res span{font-size:12.5px;color:var(--muted)}
+.res em{font-style:normal;font-weight:600;font-size:13px;color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.muted{color:var(--muted);font-size:13px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;font-weight:600;font-size:13px;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0e121c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#0e121c}}
+input[type=number],input[type=date],input[type=text],select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;font-size:14px;min-width:0}
+input[type=number]{width:72px}
+.chk{font-size:13.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.day{display:grid;justify-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 8px;min-width:58px;background:var(--bg)}
+.day.off{opacity:.55}
+.day button{border:0;background:none;font:600 12px var(--mono);text-transform:uppercase;color:var(--ink);cursor:pointer;padding:2px 6px;border-radius:6px}
+.day.on button{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .day.on button{color:#0e121c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .day.on button{color:#0e121c}}
+.day input{width:52px;text-align:center;padding:4px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.q:first-child{border-top:0;padding-top:0}
+.q img,.q .ph{width:44px;height:62px;border-radius:5px;object-fit:cover;background:var(--snow);display:block}
+.q .t{font-weight:600}
+.q .t a{color:inherit;text-decoration:none}
+.q .meta{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:3px;font-size:12.5px;color:var(--muted);align-items:center}
+.q .meta input{width:58px;padding:3px 5px;font-size:13px}
+.q .side{display:flex;gap:4px}
+.ib{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--muted);font-size:14px}
+.ib:hover{border-color:var(--accent);color:var(--accent)}
+.fill{color:var(--warn);font-weight:600}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--snow);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:var(--display);font-size:24px;font-weight:800;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted)}
+.callout{margin-top:12px;font-size:14px;background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.plan{display:grid;gap:0}
+.pd{display:grid;grid-template-columns:28px 86px minmax(0,1fr) auto;gap:8px;align-items:start;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.pd:first-child{border-top:0}
+.pd input{width:18px;height:18px;margin:2px 0 0;cursor:pointer}
+.pd .dt{font-weight:600}
+.pd .dt small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pd .what{min-width:0}
+.pd .what div{overflow-wrap:anywhere}
+.pd .tm{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pd.today{background:var(--accent-soft);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px}
+.pd.done .what{text-decoration:line-through;color:var(--muted)}
+.pd.late .dt{color:var(--warn)}
+.q.fin{opacity:.6}
+.q .sb{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px;max-width:260px}
+.q .sb i{display:block;height:100%;background:var(--good)}
+.epbtn{border:1px solid var(--good);background:var(--good-soft);color:var(--good);font-weight:600;font-size:13px;border-radius:999px;padding:5px 12px;cursor:pointer}
+.wk{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 4px}
+.sd{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sd.today{background:var(--accent-soft);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px}
+.sd .dt{font-weight:600;font-size:14px}
+.sd .dt small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.se{display:grid;grid-template-columns:22px 70px minmax(0,1fr);gap:6px;align-items:start;font-size:14px;padding:2px 0}
+.se input{width:18px;height:18px;margin:1px 0 0}
+.se .tm{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+.se.done .nm{text-decoration:line-through;color:var(--muted)}
+.se.out:not(.done) .nm b{color:var(--warn)}
+.est{color:var(--muted);font-size:12px}
+.chg{font-size:13.5px;margin:4px 0}
+.ss{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.ss:first-child{border-top:0}
+.ss img,.ss .ph{width:36px;height:51px;border-radius:4px;object-fit:cover;background:var(--snow)}
+.ss small{display:block;color:var(--muted);font-size:12.5px}
+.today-box{background:var(--snow);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.okc{color:var(--good);font-weight:600;font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.wd{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--muted)}
+.wd .col{position:relative;width:100%;max-width:30px;height:54px;background:var(--line);border-radius:5px;overflow:hidden}
+.wd .col i{position:absolute;left:0;right:0;bottom:0;background:var(--accent);border-radius:5px 5px 0 0}
+.wd.hit .col i{background:var(--good)}
+.wd .pl{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.5}
+.wd.now small{color:var(--ink);font-weight:600}
+.donetag{font:600 11px var(--mono);text-transform:uppercase;color:var(--good)}
+.newep{font:600 10.5px var(--mono);text-transform:uppercase;color:var(--accent);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);border-radius:4px}
+.callout.warn{background:var(--warn-soft)}
+.prog b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.chip button{border:0;background:none;color:var(--muted);cursor:pointer;padding:0;font-size:13px}
+.pick{display:grid;gap:4px;max-height:340px;overflow:auto;margin:8px 0}
+.pick label{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 2px}
+.pick label small{color:var(--muted)}
+.pick-h{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 0 2px}
+.pick-h small{font-weight:400}
+.pick-tabs{flex-wrap:wrap;border-radius:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+.msg{padding:12px 0;color:var(--muted)}
+.err{color:var(--warn)}
+footer{font-size:12.5px;color:var(--muted)}
+@media (max-width:480px){.pd{grid-template-columns:24px 74px minmax(0,1fr);}.pd .tm{grid-column:3}.day{min-width:44px}}
+/* ---------- Season Stats ---------- */
+#main{display:grid;gap:14px;min-width:0}
+#main>*{min-width:0}
+.cards>*{min-width:0}
+.viz{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--grid:#e6e9f0;--div-pos:#257de0;--div-neg:#ec4647}
+:root[data-theme="dark"] .viz{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--grid:#232b3f;--div-pos:#338ced;--div-neg:#eb6263}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .viz{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--grid:#232b3f;--div-pos:#338ced;--div-neg:#eb6263}}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 14px}
+.tabs a{font-weight:600;font-size:14px;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid transparent}
+.tabs a[aria-current="page"]{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.picker{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.picker select{font-weight:600;font-size:15px}
+h2.sh{font-family:var(--display);font-size:clamp(24px,6vw,32px);margin:0;line-height:1.1}
+.sub2{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+.pct{font-family:var(--display);font-weight:800;font-size:44px;line-height:1}
+.youcard{display:grid;gap:10px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted)}
+.ctrls .seg button{font-size:12.5px;padding:5px 10px}
+.list{display:grid;gap:0}
+.li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.li:first-child{border-top:0}
+.li .n{font-family:var(--mono);color:var(--muted);font-size:12.5px;text-align:right}
+.li .t{min-width:0}
+.li .t a{color:inherit;text-decoration:none;font-weight:600}
+.li .t small{display:block;color:var(--muted);font-size:12.5px}
+.li .v{font-family:var(--mono);font-weight:600;font-size:13.5px;text-align:right;white-space:nowrap}
+.tag{font:600 10.5px var(--mono);text-transform:uppercase;border-radius:4px;padding:1px 5px;margin-left:4px;white-space:nowrap}
+.tag.seen{color:var(--good);border:1px solid currentColor}
+.tag.plan{color:var(--accent);border:1px solid currentColor}
+.hb{display:grid;gap:6px}
+.hbr{display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px}
+.hbr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbr .tr{height:12px;background:var(--grid);border-radius:4px;overflow:hidden}
+.hbr .tr i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.hbr .vv{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.chart{position:relative;margin-top:6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:8px;padding:7px 9px;font-size:12.5px;line-height:1.4;white-space:nowrap;z-index:2;transform:translate(-50%,-100%);margin-top:-10px}
+.chart .tip b{font-weight:700}
+.chart .tip .sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:baseline}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tblwrap{overflow-x:auto;margin-top:8px}
+table.t{border-collapse:collapse;font-size:13px;width:100%}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{font:600 11.5px var(--mono);text-transform:uppercase;color:var(--muted);cursor:default}
+table.t th.sort{cursor:pointer}
+table.t th.sort[aria-sort]{color:var(--ink)}
+table.t tr.click{cursor:pointer}
+table.t tr.click:hover td{background:var(--snow)}
+details.tv{margin-top:8px;font-size:13px}
+details.tv summary{cursor:pointer;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rec{display:grid;gap:2px;background:var(--snow);border-radius:10px;padding:10px 12px}
+.rec small{color:var(--muted);font-size:12px;text-transform:uppercase;font-family:var(--mono);letter-spacing:.04em}
+.rec b{font-size:15px}
+.rec span{color:var(--muted);font-size:13px}
+.diffp{color:var(--div-pos);font-weight:700}
+.diffn{color:var(--div-neg);font-weight:700}
+.loading{color:var(--muted);padding:14px 0}
+.empty{color:var(--muted);padding:6px 0 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap viz">
+  <nav class="appnav" aria-label="Sites"><a class="home" href="/">← Blake's Sites</a><a href="/anime-schedule/">Schedule</a><a href="/anime-tracker/">Tracker</a><a href="/anime-watch-order/">Watch Order</a><a href="/anime-binge-calculator/">Binge</a><a href="/anime-season-stats/" aria-current="page">Stats</a></nav>
+  <header>
+    <div class="eyebrow">Anime season stats</div>
+    <h1>Season Stats</h1>
+    <p class="sub">Every anime season since 1963 in numbers, and how much of each one you've seen.</p>
+  </header>
+  <nav class="tabs" aria-label="Pages"><a href="#season" data-tab="season">Season</a><a href="#you" data-tab="you">You</a><a href="#history" data-tab="history">All time</a><a href="#decades" data-tab="decades">Decades</a></nav>
+  <main id="main"><p class="loading">Loading the stats…</p></main>
+  <footer>TV and ONA series from Japan, like the <a href="/anime-schedule/">anime schedule</a>. Shows from <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>; scores from <a href="https://myanimelist.net" target="_blank" rel="noopener">MyAnimeList</a>; English dubs from <a href="https://github.com/MAL-Dubs/MAL-Dubs" target="_blank" rel="noopener">MAL-Dubs</a>. Your part comes from your <a href="/anime-tracker/">Tracker</a> list in this browser. Rebuilt every day. Vibe coded with Claude, so double-check anything important. Unofficial and fan-made.</footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const TR = () => window.Tracker || null;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const fmtTime = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r} min` : `${h} h`) : `${r} min`; };
+const hrs = m => m >= 600 ? `${Math.round(m / 60)} h` : fmtTime(m);
+const sc = v => v == null ? "–" : v.toFixed(2);
+const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(2);
+const SRC = { MANGA: "Manga", LIGHT_NOVEL: "Light novel", ORIGINAL: "Original", VIDEO_GAME: "Game", GAME: "Game", VISUAL_NOVEL: "Visual novel",
+  NOVEL: "Novel", WEB_NOVEL: "Web novel", OTHER: "Other", DOUJINSHI: "Doujinshi", ANIME: "Anime", LIVE_ACTION: "Live action", COMIC: "Comic",
+  MULTIMEDIA_PROJECT: "Multimedia project", PICTURE_BOOK: "Picture book" };
+const SEASON_NAMES = ["winter", "spring", "summer", "fall"];
+const orderOf = k => { const [y, s] = k.split("-"); return Number(y) * 4 + SEASON_NAMES.indexOf(s); };
+const keyOf = o => `${Math.floor(o / 4)}-${SEASON_NAMES[o % 4]}`;
+
+/* ---------- data ----------
+ * data/stats/index.json: a summary per season. data/stats/<key>.json: that season's shows, most popular first, as
+ * [AniList id, MAL id, title, "T"/"O", sequel, MAL score, AniList score, studio, source, episodes, minutes, dub, genres, popularity]. */
+const BASE = "/anime-schedule/data/stats/";
+const R = { id: 0, mal: 1, title: 2, fmt: 3, seq: 4, score: 5, al: 6, studio: 7, src: 8, eps: 9, len: 10, dub: 11, genres: 12, pop: 13 };
+let INDEX = null, KEYS = [], CURRENT = null, SCHED_INDEX = null;
+const ROWS = {};
+async function getJson(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(`${r.status}`); return r.json(); }
+async function rowsOf(key) {
+  if (ROWS[key]) return ROWS[key];
+  return ROWS[key] = getJson(`${BASE}${key}.json`).then(d => d.shows || []).catch(() => { delete ROWS[key]; return []; });
+}
+// Load many seasons, a few at a time.
+async function rowsMany(keys, onProgress) {
+  const out = {}; let i = 0, done = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => { while (i < keys.length) { const k = keys[i++]; out[k] = await rowsOf(k); done++; onProgress && onProgress(done, keys.length); } }));
+  return out;
+}
+
+/* ---------- you ----------
+ * Your Tracker entries matched to a season's shows (by AniList ID, or MAL ID for custom entries).
+ * Seen: "done" = Completed; "watching" = Completed, Watching or Rewatching; "any" = any episode watched. */
+const SEEN_MODES = { done: "Completed", watching: "+ Watching", any: "Any episode" };
+let seenMode = store.get("stats:seen", "watching"), ofMode = store.get("stats:of", "top");
+const TOP = 50;
+function entryMaps() {
+  const T = TR(); if (!T || !T.entries) return null;
+  if (entryMaps.c && entryMaps.at === T.entries().length + ":" + entryMaps.ver) return entryMaps.c;
+  const byId = new Map(), byMal = new Map();
+  for (const e of T.entries()) { if (e.id > 0) byId.set(e.id, e); if (e.malId) byMal.set(Number(e.malId), e); }
+  return entryMaps.c = { byId, byMal };
+}
+const entryFor = (row, m) => m.byId.get(row[R.id]) || (row[R.mal] ? m.byMal.get(row[R.mal]) : null);
+function isSeen(e, mode) {
+  if (!e) return false;
+  const m = mode || seenMode;
+  if (m === "done") return e.status === "COMPLETED";
+  if (m === "watching") return ["COMPLETED", "CURRENT", "REPEATING"].includes(e.status);
+  return e.status === "COMPLETED" || ((e.progress || 0) > 0 && e.status !== "PLANNING");
+}
+const watchedEps = (e, row) => e.status === "COMPLETED" ? (e.episodes || row[R.eps] || e.progress || 0) : (e.progress || 0);
+// Your numbers for one season.
+function youIn(rows, mode) {
+  const m = entryMaps(); if (!m || !rows.length) return null;
+  const pool = ofMode === "top" ? rows.slice(0, TOP) : rows;
+  const mine = rows.map(r => [r, entryFor(r, m)]).filter(([, e]) => e);
+  const seen = mine.filter(([, e]) => isSeen(e, mode)), seenPool = pool.filter(r => isSeen(entryFor(r, m), mode)).length;
+  const planned = mine.filter(([, e]) => e.status === "PLANNING");
+  const eps = mine.reduce((a, [r, e]) => a + watchedEps(e, r), 0), mins = mine.reduce((a, [r, e]) => a + watchedEps(e, r) * (r[R.len] || e.duration || 24), 0);
+  const scored = seen.filter(([r, e]) => e.score && r[R.score]);
+  const yourAvg = scored.length ? scored.reduce((a, [, e]) => a + e.score, 0) / scored.length : null;
+  const malAvg = scored.length ? scored.reduce((a, [r]) => a + r[R.score], 0) / scored.length : null;
+  return { pool: pool.length, seenPool, pct: pct(seenPool, pool.length), seen, planned, mine, eps, mins, yourAvg, malAvg, diff: yourAvg != null ? yourAvg - malAvg : null };
+}
+function addToWatchlist(row) {
+  const T = TR(); if (!T || !T.set) { toast("Your Tracker is still loading"); return; }
+  T.set(row[R.id], { status: "PLANNING" }, { title: row[R.title], episodes: row[R.eps], duration: row[R.len], format: row[R.fmt] === "T" ? "TV" : "ONA", malId: row[R.mal], url: `https://anilist.co/anime/${row[R.id]}` });
+  toast(`Added ${row[R.title]} to your Tracker watchlist`); entryMaps.c = null; route();
+}
+
+/* ---------- charts ----------
+ * Plain SVG. Lines: 2px, points 8px with a surface ring; bars: rounded data ends on the baseline, 2px gaps.
+ * Every chart has a legend (2+ series), a hover tooltip, and a table view. */
+function niceTicks(lo, hi, n = 4) {
+  if (hi === lo) hi = lo + 1;
+  const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), f = step0 / mag;
+  const step = (f >= 5 ? 10 : f >= 2 ? 5 : f >= 1 ? 2 : 1) * mag;
+  const out = []; for (let v = Math.floor(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+let CHART_ID = 0;
+function chart(spec) {
+  // spec: { kind: "line"|"stack"|"share", labels, series: [{ name, color, values }], fmt, min, max, height }
+  const id = "c" + (++CHART_ID);
+  CHARTS[id] = spec;
+  const legend = spec.series.length > 1 ? `<div class="legend">${spec.series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "";
+  const table = `<details class="tv"><summary>Show as a table</summary><div class="tblwrap"><table class="t"><thead><tr><th>${esc(spec.xName || "")}</th>${spec.series.map(s => `<th>${esc(s.name)}</th>`).join("")}</tr></thead><tbody>${spec.labels.map((l, i) => `<tr><td>${esc(l)}</td>${spec.series.map(s => `<td>${s.values[i] == null ? "–" : esc(spec.fmt(s.values[i]))}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+  return `${legend}<div class="chart" id="${id}" role="img" aria-label="${esc(spec.title || "Chart")}"></div>${table}`;
+}
+const CHARTS = {};
+function drawCharts() { for (const id of Object.keys(CHARTS)) { const el = $(id); if (el) drawChart(el, CHARTS[id]); else delete CHARTS[id]; } }
+function drawChart(el, s) {
+  const W = Math.max(280, el.clientWidth), H = s.height || 200, padL = 40, padR = 8, padT = 10, padB = 24;
+  const n = s.labels.length, iw = W - padL - padR, ih = H - padT - padB;
+  let lo, hi;
+  if (s.kind === "share") { lo = 0; hi = 100; }
+  else if (s.kind === "stack") { lo = 0; hi = Math.max(1, ...s.labels.map((_, i) => s.series.reduce((a, se) => a + (se.values[i] || 0), 0))); }
+  else { const vals = s.series.flatMap(se => se.values).filter(v => v != null); lo = s.min ?? Math.min(...vals); hi = s.max ?? Math.max(...vals); if (lo === hi) { lo -= 1; hi += 1; } }
+  const ticks = niceTicks(lo, hi); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+  const y = v => padT + ih - (v - lo) / (hi - lo) * ih;
+  const band = iw / n, x = i => padL + band * (i + 0.5);
+  let g = "";
+  for (const t of ticks) g += `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${padL - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${esc(s.tick ? s.tick(t) : s.fmt(t))}</text>`;
+  // x labels: about one every 60px
+  const every = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(iw / 60))));
+  s.labels.forEach((l, i) => { if (i % every === 0 || i === n - 1 && n - 1 - Math.floor((n - 1) / every) * every > every / 2) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === n - 1 && n > 4 ? "end" : "middle"}" font-size="11" fill="var(--muted)">${esc(s.short ? s.short(l) : l)}</text>`; });
+  if (s.kind === "line") {
+    for (const se of s.series) {
+      let d = "", pen = false;
+      se.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)} `; pen = true; });
+      g += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (n <= 40) se.values.forEach((v, i) => { if (v != null) g += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${se.color}" stroke="var(--surface)" stroke-width="2"/>`; });
+    }
+  } else {
+    const bw = Math.max(2, Math.min(28, band - 2));
+    s.labels.forEach((_, i) => {
+      const tot = s.series.reduce((a, se) => a + (se.values[i] || 0), 0);
+      let acc = 0;
+      s.series.forEach((se, k) => {
+        const raw = se.values[i] || 0, v = s.kind === "share" ? (tot ? raw / tot * 100 : 0) : raw;
+        if (!v) return;
+        const y0 = y(acc), y1 = y(acc + v), top = k === s.series.length - 1 || s.series.slice(k + 1).every(o => !(o.values[i] || 0));
+        const h = Math.max(0, y0 - y1 - (acc ? 2 : 0));
+        const r = top ? Math.min(4, bw / 2, h) : 0, xx = x(i) - bw / 2, yy = y1;
+        g += r ? `<path d="M${xx} ${yy + h}V${yy + r}Q${xx} ${yy} ${xx + r} ${yy}H${xx + bw - r}Q${xx + bw} ${yy} ${xx + bw} ${yy + r}V${yy + h}Z" fill="${se.color}"/>`
+               : `<rect x="${xx}" y="${yy}" width="${bw}" height="${h}" fill="${se.color}"/>`;
+        acc += v;
+      });
+    });
+  }
+  g += `<line class="cross" x1="0" x2="0" y1="${padT}" y2="${padT + ih}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}<rect x="${padL}" y="${padT}" width="${iw}" height="${ih}" fill="transparent" class="hit"/></svg><div class="tip" hidden></div>`;
+  const tip = el.querySelector(".tip"), cross = el.querySelector(".cross"), svg = el.querySelector("svg");
+  const show = ev => {
+    const b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * (W / b.width);
+    const i = Math.max(0, Math.min(n - 1, Math.floor((px - padL) / band)));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    const tot = s.series.reduce((a, se) => a + (se.values[i] || 0), 0);
+    tip.innerHTML = `<b>${esc(s.labels[i])}</b>` + s.series.map(se => { const v = se.values[i]; return `<div><span class="sw" style="background:${se.color}"></span>${esc(se.name)}: ${v == null ? "–" : esc(s.kind === "share" ? `${pct(v, tot)}%` : s.fmt(v))}</div>`; }).join("") + (s.kind === "stack" && s.series.length > 1 ? `<div>Total: ${tot}</div>` : "");
+    tip.hidden = false;
+    const left = x(i) / W * b.width; tip.style.left = Math.min(Math.max(left, 70), b.width - 70) + "px"; tip.style.top = (padT / H * b.height) + "px";
+  };
+  svg.addEventListener("pointermove", show); svg.addEventListener("pointerdown", show);
+  svg.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+}
+addEventListener("resize", () => { clearTimeout(drawCharts.t); drawCharts.t = setTimeout(drawCharts, 150); });
+// Horizontal bars for rankings (studios, genres, sources): name, bar, value.
+function hbars(list, fmt, max) {
+  max = max || Math.max(1, ...list.map(x => x[1]));
+  return `<div class="hb">${list.map(([name, v, extra]) => `<div class="hbr"><span class="nm" title="${esc(name)}">${esc(name)}</span><span class="tr"><i style="width:${Math.max(2, v / max * 100)}%"></i></span><span class="vv">${esc(fmt ? fmt(v) : v)}${extra ? ` · ${esc(extra)}` : ""}</span></div>`).join("")}</div>`;
+}
+const topN = (obj, n) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, n);
+const addInto = (acc, obj) => { for (const [k, v] of Object.entries(obj || {})) acc[k] = (acc[k] || 0) + v; return acc; };
+
+/* ---------- pages ---------- */
+function route() {
+  const h = location.hash.slice(1) || "season", [tab, arg] = h.split("-s-");
+  document.querySelectorAll("[data-tab]").forEach(a => a.setAttribute("aria-current", a.dataset.tab === tab ? "page" : "false"));
+  for (const k of Object.keys(CHARTS)) delete CHARTS[k];
+  if (!INDEX) return;
+  if (tab === "you") return pageYou();
+  if (tab === "history") return pageHistory();
+  if (tab === "decades") return pageDecades();
+  return pageSeason(arg && INDEX.seasons[arg] ? arg : CURRENT);
+}
+addEventListener("hashchange", route);
+const seasonLink = k => `#season-s-${k}`;
+function seg(name, opts, val) { return `<span class="seg" role="group" aria-label="${esc(name)}">${Object.entries(opts).map(([k, l]) => `<button type="button" data-${name}="${k}" aria-pressed="${k === val}">${esc(l)}</button>`).join("")}</span>`; }
+const youCtrls = () => `<div class="ctrls"><span>Seen</span>${seg("seen", SEEN_MODES, seenMode)}<span>Out of</span>${seg("of", { top: `Top ${TOP}`, all: "All shows" }, ofMode)}</div>`;
+document.addEventListener("click", ev => {
+  const s = ev.target.closest("[data-seen]"); if (s) { seenMode = s.dataset.seen; store.set("stats:seen", seenMode); route(); return; }
+  const o = ev.target.closest("[data-of]"); if (o) { ofMode = o.dataset.of; store.set("stats:of", ofMode); route(); return; }
+  const w = ev.target.closest("[data-wl]"); if (w) { rowsOf(w.dataset.k).then(rows => { const r = rows.find(x => x[R.id] === Number(w.dataset.wl)); if (r) addToWatchlist(r); }); return; }
+  const tr = ev.target.closest("tr[data-go]"); if (tr) { location.hash = seasonLink(tr.dataset.go); return; }
+  const wr = ev.target.closest("[data-wrapped]"); if (wr) { wrapped(wr.dataset.wrapped, wr); return; }
+});
+document.addEventListener("change", ev => { if (ev.target.id === "seasonSel") location.hash = seasonLink(ev.target.value); });
+
+/* Season page: one season's numbers, your part, the best-rated shows, surprises, studios, genres and sources. */
+async function pageSeason(key) {
+  const S = INDEX.seasons[key], i = KEYS.indexOf(key), prev = KEYS[i - 1], next = KEYS[i + 1];
+  const main = $("main");
+  main.innerHTML = `<div class="loading">Loading ${esc(S.l)}…</div>`;
+  const rows = await rowsOf(key);
+  if (location.hash.slice(1) && !location.hash.includes(key) && location.hash !== "#season") return;
+  const T = TR(), you = youIn(rows), isCur = key === CURRENT;
+  const dubbed = S.dub + S.dubP;
+  // Biggest surprises: scores far from what the same studio averaged over the previous two years.
+  const prior = KEYS.slice(Math.max(0, i - 8), i), priorRows = await rowsMany(prior);
+  const stAvg = {};
+  for (const k of prior) for (const r of priorRows[k]) if (r[R.studio] && r[R.score]) (stAvg[r[R.studio]] = stAvg[r[R.studio]] || []).push(r[R.score]);
+  const surprises = rows.filter(r => r[R.score] && stAvg[r[R.studio]] && stAvg[r[R.studio]].length >= 3).map(r => { const a = stAvg[r[R.studio]], avg = a.reduce((x, y) => x + y, 0) / a.length; return [r, r[R.score] - avg, avg]; }).sort((a, b) => b[1] - a[1]);
+  const ups = surprises.filter(x => x[1] >= 0.4).slice(0, 3), downs = surprises.filter(x => x[1] <= -0.4).slice(-3).reverse();
+  const m = entryMaps();
+  const mark = r => { const e = m ? entryFor(r, m) : null; return !e ? "" : isSeen(e) ? `<span class="tag seen">seen</span>` : e.status === "PLANNING" ? `<span class="tag plan">watchlist</span>` : `<span class="tag plan">${esc(T.LABELS[e.status] || "")}</span>`; };
+  const rated = rows.filter(r => r[R.score]).sort((a, b) => b[R.score] - a[R.score]);
+  const missed = m ? rated.filter(r => !entryFor(r, m)).slice(0, 8) : [];
+  const yourCard = !T ? `<p class="empty">Loading your Tracker list…</p>` : !you || !you.mine.length ? `<p class="empty">Nothing from ${esc(S.l)} on your <a href="/anime-tracker/">Tracker</a> yet.</p>` : `
+    <div class="youcard"><div class="row" style="align-items:flex-end;gap:6px 16px"><div class="pct">${you.pct}%</div><div><b>${you.seenPool} of the ${ofMode === "top" ? `top ${you.pool}` : `${you.pool} shows`}</b><div class="muted">${ofMode === "top" ? `${pct(you.seen.length, rows.length)}% of all ${rows.length} shows` : `${pct(rows.slice(0, TOP).filter(r => isSeen(entryFor(r, m))).length, Math.min(TOP, rows.length))}% of the top ${Math.min(TOP, rows.length)}`}${you.planned.length ? ` · ${you.planned.length} more on your watchlist` : ""}</div></div></div>
+    <div class="bar"><i style="width:${you.pct}%"></i></div>${youCtrls()}
+    <div class="big">
+      <div class="stat"><b>${you.seen.length}</b><span>${you.seen.length === 1 ? "show" : "shows"} seen</span></div>
+      <div class="stat"><b>${hrs(you.mins)}</b><span>${you.eps} episodes watched${isCur ? " so far" : ""}</span></div>
+      ${you.yourAvg != null ? `<div class="stat"><b>${you.yourAvg.toFixed(1)}</b><span>your average score · MAL <b class="${you.diff >= 0 ? "diffp" : "diffn"}">${sign(you.diff)}</b></span></div>` : ""}
+    </div>${isCur ? await keepingUp(key, rows) : ""}
+    ${you.seen.length ? `<div class="row"><button class="btn sm primary" data-wrapped="${key}" type="button">Season Wrapped image</button></div>` : ""}</div>`;
+  main.innerHTML = `
+    <section class="panel"><div class="picker"><a class="btn sm" href="${prev ? seasonLink(prev) : "#"}" ${prev ? "" : 'aria-disabled="true"'} aria-label="Previous season">←</a>
+      <select id="seasonSel" aria-label="Season">${KEYS.slice().reverse().map(k => `<option value="${k}" ${k === key ? "selected" : ""}>${esc(INDEX.seasons[k].l)}</option>`).join("")}</select>
+      <a class="btn sm" href="${next ? seasonLink(next) : "#"}" ${next ? "" : 'aria-disabled="true"'} aria-label="Next season">→</a></div>
+      <h2 class="sh" style="margin-top:12px">${esc(S.l)}</h2><p class="sub2">${isCur ? "Airing now · " : ""}${S.n} TV and ONA series${S.n ? ` · ${S.tv} TV, ${S.ona} ONA` : ""}</p>
+      <div class="big" style="margin-top:12px">
+        <div class="stat"><b>${S.n}</b><span>shows</span></div>
+        <div class="stat"><b>${pct(S.n - S.seq, S.n)}%</b><span>new series · ${S.seq} sequels</span></div>
+        <div class="stat"><b>${pct(dubbed, S.n)}%</b><span>with an English dub${S.dubP ? ` (${S.dubP} still coming out)` : ""}</span></div>
+        <div class="stat"><b>${sc(S.mal)}</b><span>average MAL score${S.malN < S.n ? ` · ${S.malN} scored` : ""}</span></div>
+        <div class="stat"><b>${S.eps ?? "–"}</b><span>episodes on average${S.len ? ` · ${S.len} min each` : ""}</span></div>
+      </div></section>
+    <section class="panel"><div class="label">You this season</div>${yourCard}</section>
+    <div class="cards">
+      <section class="panel"><div class="label">Highest rated on MAL</div>${rated.length ? `<div class="list">${rated.slice(0, 10).map((r, k) => `<div class="li"><span class="n">${k + 1}</span><span class="t"><a href="https://anilist.co/anime/${r[R.id]}" target="_blank" rel="noopener">${esc(r[R.title])}</a>${mark(r)}<small>${esc(r[R.studio] || "Studio unknown")}${r[R.dub] ? " · English dub" : ""}${r[R.seq] ? " · sequel" : ""}</small></span><span class="v">${sc(r[R.score])}</span></div>`).join("")}</div>` : `<p class="empty">No MAL scores yet.</p>`}</section>
+      ${missed.length ? `<section class="panel"><div class="label">Highest rated you haven't seen</div><div class="list">${missed.map(r => `<div class="li"><span class="n">${sc(r[R.score])}</span><span class="t"><a href="https://anilist.co/anime/${r[R.id]}" target="_blank" rel="noopener">${esc(r[R.title])}</a><small>${esc(r[R.studio] || "")}${r[R.eps] ? ` · ${r[R.eps]} eps` : ""}${r[R.dub] ? " · English dub" : ""}</small></span><span class="v"><button class="btn sm" type="button" data-wl="${r[R.id]}" data-k="${key}">+ Watchlist</button></span></div>`).join("")}</div></section>` : ""}
+      ${ups.length || downs.length ? `<section class="panel"><div class="label">Biggest surprises</div><p class="muted" style="margin:0 0 8px">MAL score compared with the studio's average over the two years before.</p><div class="list">${[...ups, ...downs].map(([r, d, avg]) => `<div class="li"><span class="n ${d >= 0 ? "diffp" : "diffn"}">${d >= 0 ? "▲" : "▼"}</span><span class="t"><a href="https://anilist.co/anime/${r[R.id]}" target="_blank" rel="noopener">${esc(r[R.title])}</a>${mark(r)}<small>${esc(r[R.studio])} usually ${avg.toFixed(2)}</small></span><span class="v"><span class="${d >= 0 ? "diffp" : "diffn"}">${sign(d)}</span> · ${sc(r[R.score])}</span></div>`).join("")}</div></section>` : ""}
+      <section class="panel"><div class="label">Studios</div>${hbars(topN(S.st, 10))}</section>
+      <section class="panel"><div class="label">Genres</div>${hbars(topN(S.g, 10).map(([g, v]) => [g, v]), v => `${pct(v, S.n)}%`)}</section>
+      <section class="panel"><div class="label">Based on</div>${hbars(topN(S.src, 8).map(([s, v]) => [SRC[s] || s, v]), v => `${pct(v, S.n)}%`)}</section>
+    </div>`;
+  drawCharts();
+}
+// While a season is airing: your shows from it that you're watching, caught up or behind (episode counts only, no air times).
+async function keepingUp(key, rows) {
+  let shows = [];
+  try { shows = (await getJson(`/anime-schedule/data/seasons/${key}.json`)).shows || []; } catch (e) { return ""; }
+  const m = entryMaps(), aired = new Map(shows.map(s => [s.id, s.aired || 0]));
+  const list = rows.map(r => [r, entryFor(r, m)]).filter(([r, e]) => e && (e.status === "CURRENT" || e.status === "REPEATING") && aired.has(r[R.id]));
+  if (!list.length) return "";
+  const behind = list.filter(([r, e]) => (e.progress || 0) < aired.get(r[R.id]));
+  return `<div><div class="label" style="margin:6px 0 6px">Keeping up</div><p style="margin:0 0 6px"><b>${list.length - behind.length} of ${list.length}</b> shows you're watching are caught up.</p>${behind.length ? `<div class="list">${behind.map(([r, e]) => `<div class="li"><span class="n diffn">${aired.get(r[R.id]) - (e.progress || 0)}</span><span class="t">${esc(r[R.title])}<small>${e.progress || 0} of ${aired.get(r[R.id])} out so far</small></span><span class="v muted">behind</span></div>`).join("")}</div>` : ""}</div>`;
+}
+
+/* You: your history across seasons, ranked seasons, records, taste. */
+async function pageYou() {
+  const main = $("main"), T = TR(), m = entryMaps();
+  if (!T || !m) { main.innerHTML = `<p class="loading">Loading your Tracker list…</p>`; return; }
+  // Seasons that have something of yours: the entries' own seasons.
+  const keys = [...new Set(T.entries().filter(e => e.season && e.seasonYear).map(e => `${e.seasonYear}-${e.season.toLowerCase()}`))].filter(k => INDEX.seasons[k]).sort((a, b) => orderOf(a) - orderOf(b));
+  if (!keys.length) { main.innerHTML = `<section class="panel"><p class="empty">Add shows to your <a href="/anime-tracker/">Tracker</a> and your season stats show up here.</p></section>`; return; }
+  main.innerHTML = `<p class="loading" id="youLoad">Loading ${keys.length} seasons…</p>`;
+  const all = await rowsMany(keys, (d, n) => { const el = $("youLoad"); if (el) el.textContent = `Loading seasons… ${d} of ${n}`; });
+  if ((location.hash.slice(1) || "season") !== "you") return;
+  const per = keys.map(k => ({ k, S: INDEX.seasons[k], y: youIn(all[k]) })).filter(x => x.y && x.y.mine.length);
+  const seenRows = per.flatMap(x => x.y.seen.map(([r, e]) => ({ r, e, k: x.k })));
+  const totMins = per.reduce((a, x) => a + x.y.mins, 0), totEps = per.reduce((a, x) => a + x.y.eps, 0);
+  const scored = seenRows.filter(x => x.e.score && x.r[R.score]);
+  const diffAll = scored.length ? scored.reduce((a, x) => a + x.e.score - x.r[R.score], 0) / scored.length : null;
+  // Records
+  const withSeen = per.filter(x => x.y.seen.length);
+  const biggest = withSeen.slice().sort((a, b) => b.y.seen.length - a.y.seen.length)[0];
+  const bestPct = withSeen.slice().sort((a, b) => b.y.pct - a.y.pct)[0];
+  const mostTime = withSeen.slice().sort((a, b) => b.y.mins - a.y.mins)[0];
+  let run = 0, best = 0, bestEnd = null, last = null;
+  for (const x of withSeen) { const o = orderOf(x.k); run = last != null && o === last + 1 ? run + 1 : 1; if (run > best) { best = run; bestEnd = x.k; } last = o; }
+  const curRun = withSeen.length && orderOf(withSeen[withSeen.length - 1].k) >= orderOf(CURRENT) - 1 ? run : 0;
+  const oldest = seenRows.slice().sort((a, b) => orderOf(a.k) - orderOf(b.k))[0];
+  const topRated = seenRows.filter(x => x.r[R.score]).sort((a, b) => b.r[R.score] - a.r[R.score])[0];
+  const gen = scored.slice().sort((a, b) => (b.e.score - b.r[R.score]) - (a.e.score - a.r[R.score]));
+  // Taste: studios and genres you've seen, all time and recently.
+  const tally = (list, f) => { const o = {}; for (const x of list) for (const v of [].concat(f(x) || [])) if (v) o[v] = (o[v] || 0) + 1; return o; };
+  const avgScoreFor = (list, f, name) => { const s = list.filter(x => [].concat(f(x)).includes(name) && x.e.score); return s.length ? (s.reduce((a, x) => a + x.e.score, 0) / s.length).toFixed(1) : null; };
+  const studios = topN(tally(seenRows, x => x.r[R.studio]), 8), genres = topN(tally(seenRows, x => x.r[R.genres]), 10);
+  const cut = orderOf(CURRENT) - 8, recent = seenRows.filter(x => orderOf(x.k) > cut), before = seenRows.filter(x => orderOf(x.k) <= cut);
+  const shareTop = (list, n) => { const t = tally(list, x => x.r[R.genres]); return topN(t, n).map(([g, v]) => [g, pct(v, list.length)]); };
+  // Chart: % seen per season, from your first season to now.
+  const span = KEYS.slice(KEYS.indexOf(keys[0]), KEYS.indexOf(CURRENT) + 1);
+  const byKey = new Map(per.map(x => [x.k, x]));
+  const pctSeries = span.map(k => { const x = byKey.get(k); return x ? x.y.pct : (all[k] ? 0 : 0); });
+  const ranked = sortRanked(per);
+  main.innerHTML = `
+    <section class="panel"><div class="label">You, all time</div>${youCtrls()}
+      <div class="big" style="margin-top:10px">
+        <div class="stat"><b>${seenRows.length}</b><span>TV and ONA series seen</span></div>
+        <div class="stat"><b>${hrs(totMins)}</b><span>${totEps.toLocaleString()} episodes</span></div>
+        <div class="stat"><b>${withSeen.length}</b><span>seasons you've seen something from</span></div>
+        ${diffAll != null ? `<div class="stat"><b class="${diffAll >= 0 ? "diffp" : "diffn"}">${sign(diffAll)}</b><span>your scores vs MAL, on average (${scored.length} shows)</span></div>` : ""}
+      </div></section>
+    <section class="panel"><div class="label">% of each season you've seen</div><p class="muted" style="margin:0">${ofMode === "top" ? `Out of each season's top ${TOP} by popularity.` : "Out of every show that season."}</p>
+      ${chart({ kind: "line", title: "% of each season seen", xName: "Season", labels: span.map(k => INDEX.seasons[k].l), short: l => l.replace(/^(\w)\w+ (\d{2})(\d{2})$/, "$1 '$3"), series: [{ name: "% seen", color: "var(--s1)", values: span.map((k, i) => pctSeries[i]) }], fmt: v => `${Math.round(v)}%`, min: 0, height: 210 })}</section>
+    <section class="panel"><div class="label">Personal records</div><div class="cards">
+      ${biggest ? `<div class="rec"><small>Biggest season</small><b><a href="${seasonLink(biggest.k)}">${esc(biggest.S.l)}</a></b><span>${biggest.y.seen.length} shows seen</span></div>` : ""}
+      ${bestPct ? `<div class="rec"><small>Most of a season</small><b><a href="${seasonLink(bestPct.k)}">${esc(bestPct.S.l)}</a></b><span>${bestPct.y.pct}% of the ${ofMode === "top" ? `top ${TOP}` : "season"}</span></div>` : ""}
+      ${mostTime ? `<div class="rec"><small>Most time</small><b><a href="${seasonLink(mostTime.k)}">${esc(mostTime.S.l)}</a></b><span>${hrs(mostTime.y.mins)} watched</span></div>` : ""}
+      ${best ? `<div class="rec"><small>Longest run</small><b>${best} seasons in a row</b><span>through ${esc(INDEX.seasons[bestEnd].l)}${curRun ? ` · current run: ${curRun}` : ""}</span></div>` : ""}
+      ${oldest ? `<div class="rec"><small>Oldest show seen</small><b>${esc(oldest.r[R.title])}</b><span>${esc(INDEX.seasons[oldest.k].l)}</span></div>` : ""}
+      ${topRated ? `<div class="rec"><small>Highest-rated show seen</small><b>${esc(topRated.r[R.title])}</b><span>MAL ${sc(topRated.r[R.score])}</span></div>` : ""}
+      ${gen.length ? `<div class="rec"><small>You liked it way more than MAL</small><b>${esc(gen[0].r[R.title])}</b><span>you ${gen[0].e.score} · MAL ${sc(gen[0].r[R.score])}</span></div>` : ""}
+      ${gen.length > 1 ? `<div class="rec"><small>You liked it way less than MAL</small><b>${esc(gen[gen.length - 1].r[R.title])}</b><span>you ${gen[gen.length - 1].e.score} · MAL ${sc(gen[gen.length - 1].r[R.score])}</span></div>` : ""}
+    </div></section>
+    <section class="panel"><div class="label">Your seasons ranked</div><div class="tblwrap"><table class="t" id="ranked">${rankedHtml(ranked)}</table></div></section>
+    <div class="cards">
+      <section class="panel"><div class="label">Favorite studios</div>${studios.length ? hbars(studios.map(([s, v]) => [s, v, avgScoreFor(seenRows, x => x.r[R.studio], s) ? `you avg ${avgScoreFor(seenRows, x => x.r[R.studio], s)}` : ""]), v => `${v} shows`) : `<p class="empty">No studios yet.</p>`}</section>
+      <section class="panel"><div class="label">Favorite genres</div>${genres.length ? hbars(genres.map(([g, v]) => [g, v]), v => `${pct(v, seenRows.length)}%`) : `<p class="empty">No genres yet.</p>`}</section>
+      ${recent.length >= 5 && before.length >= 5 ? `<section class="panel"><div class="label">How your taste changed</div><p class="muted" style="margin:0 0 8px">Share of shows you've seen with each genre: the last two years against everything before.</p>
+        <div class="tblwrap"><table class="t"><thead><tr><th>Genre</th><th>Before</th><th>Last 2 years</th><th>Change</th></tr></thead><tbody>${[...new Set([...shareTop(recent, 6), ...shareTop(before, 6)].map(x => x[0]))].map(g => { const a = pct(before.filter(x => x.r[R.genres].includes(g)).length, before.length), b = pct(recent.filter(x => x.r[R.genres].includes(g)).length, recent.length); return [g, a, b, b - a]; }).sort((x, y) => Math.abs(y[3]) - Math.abs(x[3])).map(([g, a, b, d]) => `<tr><td>${esc(g)}</td><td>${a}%</td><td>${b}%</td><td class="${d >= 0 ? "diffp" : "diffn"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
+    </div>`;
+  pageYou.per = per; drawCharts();
+}
+let rankSort = store.get("stats:rank", "pct");
+function sortRanked(per) {
+  const f = { pct: x => x.y.pct, shows: x => x.y.seen.length, time: x => x.y.mins, score: x => x.y.yourAvg ?? -1, season: x => orderOf(x.k) }[rankSort] || (x => x.y.pct);
+  return per.filter(x => x.y.seen.length).slice().sort((a, b) => f(b) - f(a));
+}
+function rankedHtml(list) {
+  const th = (k, l) => `<th class="sort" data-rank="${k}" ${rankSort === k ? 'aria-sort="descending"' : ""}>${l}${rankSort === k ? " ▾" : ""}</th>`;
+  return `<thead><tr>${th("season", "Season")}${th("pct", "% seen")}${th("shows", "Shows")}${th("time", "Time")}${th("score", "Your avg")}</tr></thead><tbody>${list.map(x => `<tr class="click" data-go="${x.k}"><td>${esc(x.S.l)}</td><td>${x.y.pct}%</td><td>${x.y.seen.length}</td><td>${hrs(x.y.mins)}</td><td>${x.y.yourAvg != null ? x.y.yourAvg.toFixed(1) : "–"}</td></tr>`).join("")}</tbody>`;
+}
+document.addEventListener("click", ev => {
+  const th = ev.target.closest("[data-rank]"); if (!th || !pageYou.per) return;
+  rankSort = th.dataset.rank; store.set("stats:rank", rankSort); $("ranked").innerHTML = rankedHtml(sortRanked(pageYou.per));
+});
+
+/* All time: charts across the years (by year; by season when the range is 10 years or less). */
+let range = store.get("stats:range", "all");
+const RANGES = { all: "Since 1963", y40: "40 years", y20: "20 years", y10: "10 years", y5: "5 years" };
+function pageHistory() {
+  const last = KEYS.indexOf(CURRENT), lastYear = Number(CURRENT.split("-")[0]);
+  const fromYear = { all: 1963, y40: lastYear - 39, y20: lastYear - 19, y10: lastYear - 9, y5: lastYear - 4 }[range] || 1963;
+  const keys = KEYS.slice(0, last + 1).filter(k => Number(k.split("-")[0]) >= fromYear);
+  const bySeason = lastYear - fromYear + 1 <= 10;
+  // Group into years (or keep seasons).
+  const groups = [];
+  for (const k of keys) {
+    const S = INDEX.seasons[k], lab = bySeason ? S.l : k.split("-")[0];
+    let gr = groups[groups.length - 1];
+    if (!gr || gr.l !== lab) groups.push(gr = { l: lab, list: [] });
+    gr.list.push(S);
+  }
+  const sum = (gr, f) => gr.list.reduce((a, S) => a + (f(S) || 0), 0);
+  const n = groups.map(g => sum(g, S => S.n)), seq = groups.map(g => sum(g, S => S.seq));
+  const dub = groups.map(g => sum(g, S => S.dub + S.dubP));
+  const mal = groups.map(g => { const w = sum(g, S => S.malN); return w ? sum(g, S => (S.mal || 0) * S.malN) / w : null; });
+  const SRC_GROUPS = [["Manga", ["MANGA", "COMIC", "DOUJINSHI"]], ["Light novel", ["LIGHT_NOVEL", "WEB_NOVEL", "NOVEL"]], ["Original", ["ORIGINAL"]], ["Game", ["VIDEO_GAME", "GAME", "VISUAL_NOVEL"]], ["Other", null]];
+  const srcSeries = SRC_GROUPS.map(([name, codes], k) => ({ name, color: `var(--s${k + 1})`, values: groups.map(g => {
+    const o = {}; for (const S of g.list) addInto(o, S.src);
+    const known = SRC_GROUPS.flatMap(x => x[1] || []);
+    return codes ? codes.reduce((a, c) => a + (o[c] || 0), 0) : Object.entries(o).filter(([c]) => !known.includes(c)).reduce((a, [, v]) => a + v, 0);
+  }) }));
+  const st = {}, ge = {}; let shows = 0;
+  for (const g of groups) for (const S of g.list) { addInto(st, S.st); addInto(ge, S.g); shows += S.n; }
+  const labels = groups.map(g => g.l), short = bySeason ? (l => l.replace(/^(\w)\w+ (\d{2})(\d{2})$/, "$1 '$3")) : null, xName = bySeason ? "Season" : "Year";
+  $("main").innerHTML = `
+    <section class="panel"><div class="ctrls">${seg("range", RANGES, range)}</div><p class="muted" style="margin:8px 0 0">${bySeason ? "By season." : "By year (all four seasons added up)."} ${shows.toLocaleString()} shows.</p></section>
+    <section class="panel"><div class="label">Shows per ${bySeason ? "season" : "year"}</div>${chart({ kind: "stack", title: "Shows, new series and sequels", xName, labels, short, series: [{ name: "New series", color: "var(--s1)", values: n.map((v, i) => v - seq[i]) }, { name: "Sequels", color: "var(--s2)", values: seq }], fmt: v => String(Math.round(v)) })}</section>
+    <div class="cards">
+      <section class="panel"><div class="label">Sequels</div>${chart({ kind: "line", title: "% of shows that are sequels", xName, labels, short, series: [{ name: "% sequels", color: "var(--s2)", values: n.map((v, i) => v ? seq[i] / v * 100 : null) }], fmt: v => `${Math.round(v)}%`, min: 0, height: 170 })}</section>
+      <section class="panel"><div class="label">English dubs</div>${chart({ kind: "line", title: "% of shows with an English dub", xName, labels, short, series: [{ name: "% dubbed", color: "var(--s3)", values: n.map((v, i) => v ? dub[i] / v * 100 : null) }], fmt: v => `${Math.round(v)}%`, min: 0, height: 170 })}</section>
+      <section class="panel"><div class="label">Average MAL score</div>${chart({ kind: "line", title: "Average MyAnimeList score", xName, labels, short, series: [{ name: "Average MAL score", color: "var(--s1)", values: mal }], fmt: v => v.toFixed(2), tick: v => v.toFixed(1), height: 170 })}</section>
+    </div>
+    <section class="panel"><div class="label">Based on</div>${chart({ kind: "share", title: "Source material share", xName, labels, short, series: srcSeries, fmt: v => String(v), tick: v => `${v}%` })}</section>
+    <div class="cards">
+      <section class="panel"><div class="label">Busiest studios</div>${hbars(topN(st, 12), v => `${v} shows`)}<p class="muted" style="margin:8px 0 0">Counts the main studio of each show.</p></section>
+      <section class="panel"><div class="label">Genres</div>${hbars(topN(ge, 12), v => `${pct(v, shows)}%`)}<p class="muted" style="margin:8px 0 0">Share of shows tagged with each genre (a show can have several).</p></section>
+    </div>`;
+  drawCharts();
+}
+document.addEventListener("click", ev => { const r = ev.target.closest("[data-range]"); if (r) { range = r.dataset.range; store.set("stats:range", range); route(); } });
+
+/* Decades: each decade summed up. */
+function pageDecades() {
+  const last = KEYS.indexOf(CURRENT), dec = {};
+  for (const k of KEYS.slice(0, last + 1)) { const S = INDEX.seasons[k], d = Math.floor(Number(k.split("-")[0]) / 10) * 10; (dec[d] = dec[d] || []).push(S); }
+  const rows = Object.entries(dec).sort((a, b) => b[0] - a[0]).map(([d, list]) => {
+    const n = list.reduce((a, S) => a + S.n, 0), seq = list.reduce((a, S) => a + S.seq, 0), dub = list.reduce((a, S) => a + S.dub + S.dubP, 0);
+    const w = list.reduce((a, S) => a + S.malN, 0), mal = w ? list.reduce((a, S) => a + (S.mal || 0) * S.malN, 0) / w : null;
+    const st = {}, ge = {}, src = {}; for (const S of list) { addInto(st, S.st); addInto(ge, S.g); addInto(src, S.src); }
+    return { d, n, per: n / list.length, seq: pct(seq, n), dub: pct(dub, n), mal, st: topN(st, 3), ge: topN(ge, 3), src: topN(src, 1)[0], seasons: list.length };
+  });
+  const m = entryMaps();
+  $("main").innerHTML = `
+    <section class="panel"><div class="label">By decade</div><div class="tblwrap"><table class="t"><thead><tr><th>Decade</th><th>Shows</th><th>Per season</th><th>Sequels</th><th>Dubbed</th><th>Avg MAL</th><th>Top studios</th><th>Top genres</th><th>Mostly from</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td>${r.d}s${r.seasons < 40 ? " <span class=\"muted\">(so far)</span>" : ""}</td><td>${r.n.toLocaleString()}</td><td>${Math.round(r.per)}</td><td>${r.seq}%</td><td>${r.dub}%</td><td>${sc(r.mal)}</td><td style="text-align:left">${esc(r.st.map(x => x[0]).join(", "))}</td><td style="text-align:left">${esc(r.ge.map(x => x[0]).join(", "))}</td><td style="text-align:left">${esc(r.src ? SRC[r.src[0]] || r.src[0] : "–")}</td></tr>`).join("")}
+    </tbody></table></div></section>
+    <div class="cards">${rows.map(r => `<section class="panel"><div class="label">${r.d}s</div><div class="big"><div class="stat"><b>${Math.round(r.per)}</b><span>shows a season</span></div><div class="stat"><b>${r.seq}%</b><span>sequels</span></div><div class="stat"><b>${r.dub}%</b><span>dubbed</span></div><div class="stat"><b>${sc(r.mal)}</b><span>average MAL</span></div></div>
+      <p class="muted" style="margin:10px 0 0">Busiest studios: ${esc(r.st.map(([s, v]) => `${s} (${v})`).join(", ") || "–")}</p></section>`).join("")}</div>`;
+}
+
+/* ---------- Season Wrapped image ---------- */
+function loadImg(src) { return new Promise(res => { if (!src) return res(null); const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
+async function wrapped(key, btn) {
+  const S = INDEX.seasons[key], rows = await rowsOf(key), you = youIn(rows), m = entryMaps();
+  if (!you || !you.seen.length) { toast("Nothing seen from this season yet"); return; }
+  btn.disabled = true;
+  const best = you.seen.filter(([, e]) => e.score).sort((a, b) => b[1].score - a[1].score || (b[0][R.score] || 0) - (a[0][R.score] || 0));
+  const top3 = (best.length ? best : you.seen).slice(0, 3);
+  const imgs = await Promise.all(top3.map(([, e]) => loadImg(e.cover)));
+  const g = {}, st = {}; for (const [r] of you.seen) { for (const x of r[R.genres]) g[x] = (g[x] || 0) + 1; if (r[R.studio]) st[r[R.studio]] = (st[r[R.studio]] || 0) + 1; }
+  const favG = topN(g, 1)[0], favS = topN(st, 1)[0];
+  const W = 1080, H = 1440, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), F = "Inter, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#0d121d"); bg.addColorStop(1, "#16203a"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  const fit = (t, max, size, weight) => { let fs = size; x.font = `${weight} ${fs}px ${F}`; while (x.measureText(t).width > max && fs > size * 0.6) { fs -= 2; x.font = `${weight} ${fs}px ${F}`; } if (x.measureText(t).width > max) { while (t.length > 3 && x.measureText(t + "…").width > max) t = t.slice(0, -1); t += "…"; } return t; };
+  x.fillStyle = "#7d9bff"; x.font = `700 30px ${F}`; x.fillText("SEASON WRAPPED", 72, 110);
+  x.fillStyle = "#e8ecf5"; x.font = `800 84px ${F}`; x.fillText(S.l, 72, 205);
+  // % seen
+  x.font = `800 150px ${F}`; x.fillStyle = "#5fd08f"; x.fillText(`${you.pct}%`, 72, 380);
+  x.fillStyle = "#c9d0e0"; x.font = `500 34px ${F}`;
+  x.fillText(`of the ${ofMode === "top" ? `top ${you.pool}` : `${you.pool} shows`} seen · ${you.seenPool} ${you.seenPool === 1 ? "show" : "shows"}`, 72, 436);
+  // track
+  x.fillStyle = "#26304a"; x.beginPath(); x.roundRect(72, 470, W - 144, 18, 9); x.fill();
+  x.fillStyle = "#5fd08f"; x.beginPath(); x.roundRect(72, 470, Math.max(18, (W - 144) * you.pct / 100), 18, 9); x.fill();
+  // hours & episodes
+  const tile = (tx, big, small) => { x.fillStyle = "#1b2540"; x.beginPath(); x.roundRect(tx, 530, 452, 150, 18); x.fill(); x.fillStyle = "#e8ecf5"; x.font = `800 58px ${F}`; x.fillText(big, tx + 30, 605); x.fillStyle = "#99a2b8"; x.font = `500 28px ${F}`; x.fillText(small, tx + 30, 650); };
+  tile(72, hrs(you.mins), "watched"); tile(556, String(you.eps), "episodes");
+  // top 3
+  x.fillStyle = "#7d9bff"; x.font = `700 28px ${F}`; x.fillText("YOUR TOP 3", 72, 750);
+  top3.forEach(([r, e], k) => {
+    const yy = 780 + k * 150, im = imgs[k];
+    x.fillStyle = "#1b2540"; x.beginPath(); x.roundRect(72, yy, W - 144, 132, 16); x.fill();
+    if (im) { x.save(); x.beginPath(); x.roundRect(90, yy + 14, 74, 104, 8); x.clip(); x.drawImage(im, 90, yy + 14, 74, 104); x.restore(); }
+    const tx = im ? 190 : 100;
+    x.fillStyle = "#e8ecf5"; x.fillText(fit(r[R.title], W - 144 - (tx - 72) - 150, 34, 700), tx, yy + 62);
+    x.fillStyle = "#99a2b8"; x.font = `500 26px ${F}`; x.fillText(fit(r[R.studio] || "", W - 144 - (tx - 72) - 150, 26, 500), tx, yy + 100);
+    x.fillStyle = "#5fd08f"; x.font = `800 44px ${F}`; const sv = e.score ? String(e.score) : "–"; x.fillText(sv, W - 90 - x.measureText(sv).width, yy + 82);
+  });
+  // taste
+  const ty = 1360;
+  x.fillStyle = "#c9d0e0"; x.font = `500 30px ${F}`;
+  const taste = [favG ? `Favorite genre: ${favG[0]}` : "", favS ? `Studio: ${favS[0]}` : ""].filter(Boolean).join(" · ");
+  x.fillText(fit(taste, W - 144, 30, 500), 72, ty - 48);
+  if (you.diff != null) { x.fillStyle = you.diff >= 0 ? "#5fd08f" : "#f0a35e"; x.fillText(`Your scores vs MAL: ${sign(you.diff)}`, 72, ty); }
+  x.fillStyle = "#5c6680"; x.font = `600 24px ${F}`; const u = "eonicmystic.github.io/anime-season-stats"; x.fillText(u, W - 72 - x.measureText(u).width, ty);
+  let blob = null;
+  try { blob = await new Promise(r => c.toBlob(r, "image/png")); } catch (e) { blob = null; }
+  btn.disabled = false;
+  if (!blob) { toast("Couldn't make the image"); return; }
+  const file = new File([blob], `season-wrapped-${key}.png`, { type: "image/png" });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `${S.l} Wrapped` }); return; } } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  toast("Image downloaded");
+}
+
+/* ---------- start ---------- */
+async function start() {
+  try {
+    const [ix, si] = await Promise.all([getJson(`${BASE}index.json`), getJson("/anime-schedule/data/index.json").catch(() => null)]);
+    INDEX = ix; SCHED_INDEX = si;
+    KEYS = Object.keys(INDEX.seasons).sort((a, b) => orderOf(a) - orderOf(b));
+    CURRENT = si && si.current && INDEX.seasons[si.current.key] ? si.current.key : KEYS.filter(k => INDEX.seasons[k].n).slice(-2)[0] || KEYS[KEYS.length - 1];
+    route();
+  } catch (e) { $("main").innerHTML = `<section class="panel"><p class="empty">The stats haven't been built yet. They'll show up after the schedule's "Update season stats" run.</p></section>`; }
+}
+function trackerReady() {
+  const T = TR(); if (!T) return;
+  entryMaps.c = null;
+  if (T.onChange) T.onChange(() => { entryMaps.c = null; clearTimeout(trackerReady.t); trackerReady.t = setTimeout(() => { if (INDEX) route(); }, 300); });
+  if (INDEX) route();
+}
+start();
+if (window.Tracker) trackerReady();
+</script>
+<!-- Shared with the anime tracker: your list. Change the version when core.js changes. -->
+<script src="/anime-tracker/core.js?v=2026-12-01a" async onload="window.trackerReady&&trackerReady()"></script>
+</body>
+</html>
