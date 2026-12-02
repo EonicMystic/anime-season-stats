@@ -1,0 +1,58 @@
+name: Update season stats
+
+# Saves numbers for every anime season since 1963 to data/stats/, for the Season Stats site
+# (AniList for shows, studios, genres and sources; MyAnimeList for scores; MAL-Dubs for English dubs).
+# - Daily (about 8:07 AM CST): the last two years of seasons, plus 15 minutes of anything not built yet.
+# - By hand from the Actions tab: run with more minutes to build everything at once (the first full run takes
+#   a couple of hours; if it stops, the next run continues where it left off).
+on:
+  schedule:
+    - cron: "7 14 * * *"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to spend building (the first full run needs a couple of hours)"
+        required: true
+        default: "240"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-schedule
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build season stats
+        env:
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+        run: python scripts/stats.py "${{ inputs.minutes || '15' }}"
+
+      # Runs even if the build stops partway, so finished seasons are kept.
+      - name: Commit season stats
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/stats 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update season stats"
+            for i in 1 2 3 4 5; do
+              git pull --rebase -X theirs origin main && git push && exit 0
+              echo "Push didn't go through (attempt $i), trying again"
+              sleep $((i * 10))
+            done
+            exit 1
+          fi
