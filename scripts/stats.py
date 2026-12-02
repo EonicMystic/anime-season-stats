@@ -1,4 +1,4 @@
-"""Build data/stats/: numbers for every anime season since 1963, for the Season Stats site.
+"""Build data/stats/: numbers for every anime season since 1963, for the Season Stats site (this repo).
 
 For each season (TV and ONA series from Japan, the same shows the schedule covers):
 - AniList: format, episodes, episode length, genres, main studio, source material, AniList score, and whether
@@ -92,10 +92,9 @@ def order_of(key):
 
 
 def all_keys():
-    """Every season from Winter 1963 to the schedule's next season."""
-    with open(os.path.join(DATA, "index.json"), encoding="utf-8") as f:
-        idx = json.load(f)
-    last = max(order_of(idx[k]["key"]) for k in ("previous", "current", "next") if idx.get(k))
+    """Every season from Winter 1963 to next season (the season after the one airing now)."""
+    today = datetime.now(timezone.utc)
+    last = today.year * 4 + (today.month - 1) // 3 + 1
     first = order_of("1963-winter")
     return [f"{o // 4}-{SEASONS[o % 4]}" for o in range(first, last + 1)]
 
