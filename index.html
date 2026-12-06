@@ -427,12 +427,27 @@ document.addEventListener("click", ev => {
 });
 document.addEventListener("change", ev => { if (ev.target.id === "seasonSel") location.hash = seasonLink(ev.target.value); });
 
+/* Streaming services for a season, counted from the anime schedule's file for it (same site):
+ * { n: shows, none: shows with no US service, list: [[service name, shows]] most first }. Null if the schedule doesn't have it. */
+const SVC = {};
+async function servicesOf(key) {
+  if (key in SVC) return SVC[key];
+  try {
+    const d = await getJson(`/anime-schedule/data/seasons/${key}.json`), names = d.services || {}, count = {};
+    // Only the season's own shows (not ones continuing from the season before).
+    const shows = (d.shows || []).filter(sh => !sh.continuing);
+    let none = 0;
+    for (const sh of shows) { const ks = sh.services || []; if (!ks.length) none++; for (const k of ks) count[k] = (count[k] || 0) + 1; }
+    const list = Object.entries(count).sort((a, b) => b[1] - a[1]).map(([k, v]) => [(names[k] || {}).name || k, v]);
+    return SVC[key] = { n: shows.length, none, list };
+  } catch (e) { return SVC[key] = null; }
+}
 /* Season page: one season's numbers, your part, the best-rated shows, surprises, studios, genres and sources. */
 async function pageSeason(key) {
   const S = INDEX.seasons[key], i = KEYS.indexOf(key), prev = KEYS[i - 1], next = KEYS[i + 1];
   const main = $("main");
   main.innerHTML = `<div class="loading">Loading ${esc(S.l)}…</div>`;
-  const rows = await rowsOf(key);
+  const rows = await rowsOf(key), svc = await servicesOf(key);
   if (location.hash.slice(1) && !location.hash.includes(key) && location.hash !== "#season") return;
   const T = TR(), you = youIn(rows), isCur = key === CURRENT;
   const dubbed = S.dub + S.dubP;
@@ -472,6 +487,8 @@ async function pageSeason(key) {
       <section class="panel"><div class="label">Highest rated on MAL</div>${rated.length ? `<div class="list">${rated.slice(0, 10).map((r, k) => `<div class="li"><span class="n">${k + 1}</span><span class="t"><a href="https://anilist.co/anime/${r[R.id]}" target="_blank" rel="noopener">${esc(r[R.title])}</a>${mark(r)}<small>${esc(r[R.studio] || "Studio unknown")}${r[R.dub] ? " · English dub" : ""}${r[R.seq] ? " · sequel" : ""}</small></span><span class="v">${sc(r[R.score])}</span></div>`).join("")}</div>` : `<p class="empty">No MAL scores yet.</p>`}</section>
       ${missed.length ? `<section class="panel"><div class="label">Highest rated you haven't seen</div><div class="list">${missed.map(r => `<div class="li"><span class="n">${sc(r[R.score])}</span><span class="t"><a href="https://anilist.co/anime/${r[R.id]}" target="_blank" rel="noopener">${esc(r[R.title])}</a><small>${esc(r[R.studio] || "")}${r[R.eps] ? ` · ${r[R.eps]} eps` : ""}${r[R.dub] ? " · English dub" : ""}</small></span><span class="v"><button class="btn sm" type="button" data-wl="${r[R.id]}" data-k="${key}">+ Watchlist</button></span></div>`).join("")}</div></section>` : ""}
       ${ups.length || downs.length ? `<section class="panel"><div class="label">Biggest surprises</div><p class="muted" style="margin:0 0 8px">MAL score compared with the studio's average over the two years before.</p><div class="list">${[...ups, ...downs].map(([r, d, avg]) => `<div class="li"><span class="n ${d >= 0 ? "diffp" : "diffn"}">${d >= 0 ? "▲" : "▼"}</span><span class="t"><a href="https://anilist.co/anime/${r[R.id]}" target="_blank" rel="noopener">${esc(r[R.title])}</a>${mark(r)}<small>${esc(r[R.studio])} usually ${avg.toFixed(2)}</small></span><span class="v"><span class="${d >= 0 ? "diffp" : "diffn"}">${sign(d)}</span> · ${sc(r[R.score])}</span></div>`).join("")}</div></section>` : ""}
+      ${svc && svc.n ? `<section class="panel"><div class="label">Streaming in the US</div>${hbars(svc.list.map(([name, v]) => [name, v]), v => `${v} ${v === 1 ? "show" : "shows"} · ${pct(v, svc.n)}%`)}
+        <p class="muted" style="margin:8px 0 0">From the <a href="/anime-schedule/">anime schedule</a>${isCur ? "" : ", as listed today (services change over the years)"}. A show on two services counts for both.${svc.none ? ` ${svc.none} of ${svc.n} ${svc.none === 1 ? "show has" : "shows have"} no US service listed.` : ""}</p></section>` : ""}
       <section class="panel"><div class="label">Studios</div>${hbars(topN(S.st, 10))}</section>
       <section class="panel"><div class="label">Genres</div>${hbars(topN(S.g, 10).map(([g, v]) => [g, v]), v => `${pct(v, S.n)}%`)}</section>
       <section class="panel"><div class="label">Based on</div>${hbars(topN(S.src, 8).map(([s, v]) => [SRC[s] || s, v]), v => `${pct(v, S.n)}%`)}</section>
